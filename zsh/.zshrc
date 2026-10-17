@@ -56,6 +56,8 @@ zinit cdreplay -q
 # Enable comments
 setopt interactive_comments
 
+PROMPT_EOL_MARK=""
+
 # ---------------------------
 # Prompt Configuration (Powerlevel10k)
 # ---------------------------
@@ -102,7 +104,7 @@ ZSH_HIGHLIGHT_STYLES[comment]='fg=yellow'
 alias ls='ls --color'
 alias vim='nvim'
 #alias vim='vimx'
-#alias vi='vimx'
+alias vi='vimx'
 alias c='clear'
 alias cleanwin='find . -name "*:Zone.Identifier" -type f -delete'
 alias files='nautilus'
@@ -111,6 +113,7 @@ alias ts='tn'
 alias tl='tmux ls'
 alias ta='tmux attach -t'
 alias tk='tmux kill-session -t'
+alias ':q'='exit'
 
 # ---------------------------
 # Extra Tools
@@ -162,3 +165,21 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+# Auto-start Tmux only in Ghostty, if neither Tmux nor Zellij is active
+#if [[ "$TERM_PROGRAM" == "ghostty" ]] \
+#  && [[ -z "$TMUX" ]] \
+#  && [[ -z "$ZELLIJ" ]] \
+#  && [[ $- == *i* ]] \
+#  && command -v tmux &>/dev/null; then
+#  exec tmux
+#fi
+
+# Auto-start Zellij only in Ghostty, if neither Zellij nor Tmux is active
+if [[ "$TERM_PROGRAM" == "ghostty" ]] \
+  && [[ -z "$TMUX" ]] \
+  && [[ -z "$ZELLIJ" ]] \
+  && [[ $- == *i* ]] \
+  && command -v zellij &>/dev/null; then
+  exec zellij
+fi

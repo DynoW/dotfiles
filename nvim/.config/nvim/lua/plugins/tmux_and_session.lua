@@ -1,8 +1,8 @@
 return {
-  -- Seamless Ctrl+hjkl navigation between tmux and nvim
   {
     "christoomey/vim-tmux-navigator",
     lazy = false,
+    enabled = vim.env.TMUX ~= nil,
     keys = {
       { "<C-h>", "<cmd><C-U>TmuxNavigateLeft<cr>", desc = "Tmux navigate left" },
       { "<C-j>", "<cmd><C-U>TmuxNavigateDown<cr>", desc = "Tmux navigate down" },
