@@ -12,9 +12,6 @@ set clipboard+=unnamed       " Use system clipboard for yank/delete/paste
 set relativenumber
 set number
 
-"" Fast escape from insert mode (no more reaching for Esc key)
-inoremap jk <Esc>
-
 "" Clear search highlights with Esc in normal mode
 nnoremap <Esc> :nohlsearch<CR>
 
