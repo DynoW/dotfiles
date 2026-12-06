@@ -6,7 +6,8 @@ font-size = 12
 background-opacity = 0.9
 background-blur-radius = 100
 
-window-decoration = false #client
+window-decoration = false
+#client
 #gtk-titlebar = true
 
 window-padding-x = 2
